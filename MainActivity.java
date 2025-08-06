@@ -1,45 +1,40 @@
-package com.example.login;
-
+package com.example.ui_control;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.os.Bundle;
-import android.widget.Toast;
-import android.widget.EditText;
-import android.widget.Button;
 
 
 public class MainActivity extends AppCompatActivity {
-      private static final String VALID_USR_NAME="user";
-      private static final String VALID_PWD="pass";
-      private EditText username;
-      private EditText password;
-      private Button loginbtn;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        username=findViewById(R.id.uname);
-        password=findViewById(R.id.pwd) ;
+        Button constraintButton=findViewById(R.id.constraintButton);
+        Button linearButton=findViewById(R.id.linearButton);
+        Button gridButton=findViewById(R.id.gridButton);
+        Button relativeButton=findViewById(R.id.relativeButton);
+        Button frameButton=findViewById(R.id.frameButton);
+        Button tableButton=findViewById(R.id.tableButton);
 
-
-
-        loginbtn=findViewById(R.id.lbtn);
-        loginbtn.setOnClickListener(view -> {
-            String enteredUname=username.getText().toString().trim();
-            String enteredPwd=password.getText().toString().trim();
-            if (enteredUname.isEmpty()||enteredPwd.isEmpty()){
-                showToast("please enter both username and password");
-            }else if (isValid(enteredUname,enteredPwd)) {
-                showToast("Login success");
-            }else {
-                showToast("Invalid credentials");
+        View.OnClickListener buttonClickListener=new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String layoutName=((Button) view).getText().toString();
+                displayToken(layoutName);
             }
-        });
+        };
+        constraintButton.setOnClickListener(buttonClickListener);
+        linearButton.setOnClickListener(buttonClickListener);
+        gridButton.setOnClickListener(buttonClickListener);
+        relativeButton.setOnClickListener(buttonClickListener);
+        frameButton.setOnClickListener(buttonClickListener);
+        tableButton.setOnClickListener(buttonClickListener);
     }
-    public boolean isValid(String euname,String epwd) {
-        return VALID_USR_NAME.equals(euname) && VALID_PWD.equals(epwd);
-    }
-    private void showToast(String msg) {
-        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+    private void displayToken(String layoutName){
+        Toast.makeText(this,"Token from"+layoutName,Toast.LENGTH_SHORT).show();
     }
 }
